@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="p-5 bg-white rounded-3 shadow-sm text-center">
+  <h1 class="display-6 mb-3">Welcome to PlayerBase</h1>
+  <p class="text-secondary mb-4">Browse football players and discover global talent.</p>
+
+  <a href="{{ url_for('players') }}" class="btn btn-primary btn-lg">See All Players</a>
+</div>
+
+<div class="text-center mb-4">
+  <img src="{{ url_for('static', filename='hero.jpg') }}"
+       class="img-fluid rounded shadow-sm"
+       alt="Football Image">
+</div>
+{% endblock %}

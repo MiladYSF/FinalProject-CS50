@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="mb-3">Players</h2>
+
+<p class="text-muted">
+  Showing
+  {% if total_players > 0 %}
+    {{ (page - 1) * per_page + 1 }}
+    –
+    {{ (page - 1) * per_page + players|length }}
+    of {{ total_players }} players
+  {% else %}
+    0 players
+  {% endif %}
+</p>
+
+<form method="get" class="mb-4 d-flex">
+  <input
+    type="text"
+    class="form-control me-2"
+    name="search"
+    value="{{ search_query }}"
+    placeholder="Search players, clubs, positions..."
+  >
+  <button class="btn btn-primary">Search</button>
+</form>
+
+<div class="row">
+  {% for player in players %}
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm h-100">
+
+      <img
+        src="https://ui-avatars.com/api/?name={{ player['full_name'] | urlencode }}&size=256&background=f0f0f0&color=222"
+        class="card-img-top"
+        alt="{{ player['full_name'] }}"
+      >
+
+      <div class="card-body">
+        <h5 class="card-title">{{ player['full_name'] }}</h5>
+        <p class="card-text"><strong>Club:</strong> {{ player['club'] }}</p>
+        <p class="card-text"><strong>Nationality:</strong> {{ player['nationality'] }}</p>
+        <p class="card-text"><strong>Position:</strong> {{ player['positions'] }}</p>
+        <p class="card-text"><strong>Age:</strong> {{ player['age'] }}</p>
+        <p class="card-text"><strong>Height:</strong> {{ player['height_cm'] }} cm</p>
+        <p class="card-text"><strong>DOB:</strong> {{ player['birth_date'] }}</p>
+        <a href="{{ url_for('compare', player_id=player['id']) }}"
+   class="btn btn-outline-primary btn-sm mt-2">
+    Compare
+</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if total_pages > 1 %}
+<nav aria-label="Player pagination">
+  <ul class="pagination justify-content-center">
+
+    <!-- Previous -->
+    <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+      <a class="page-link"
+         href="{{ url_for('players', page=page-1, search=search_query) }}">
+        Previous
+      </a>
+    </li>
+
+    {% for p in range(page-1, page+2) %}
+      {% if 1 <= p <= total_pages %}
+        <li class="page-item {% if p == page %}active{% endif %}">
+          <a class="page-link"
+             href="{{ url_for('players', page=p, search=search_query) }}">
+            {{ p }}
+          </a>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+    <!-- Next -->
+    <li class="page-item {% if page >= total_pages %}disabled{% endif %}">
+      <a class="page-link"
+         href="{{ url_for('players', page=page+1, search=search_query) }}">
+        Next
+      </a>
+    </li>
+
+  </ul>
+</nav>
+{% endif %}
+
+
+{% endblock %}

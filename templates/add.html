@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block content %}
+
+    <h2 class="mb-4">Add a football player</h2>
+
+    <form method="post" class="bg-white p-4 rounded shadow-sm">
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input name="full_name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Birth Date</label>
+            <input type="date" name="birth_date" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Height (cm)</label>
+            <input name="height_cm" type="number" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Positions</label>
+            <select name="positions" class="form-control" required>
+                <option value="" disabled selected>Select a position</option>
+                <option>Attacker</option>
+                <option>Midfielder</option>
+                <option>Defender</option>
+                <option>Goalkeeper</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nationality</label>
+            <select name="nationality" class="form-control" required>
+                <option value="" disabled selected>Select Nationality</option>
+                {% for c in countries %}
+                    <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Age</label>
+            <input name="age" type="number" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Club</label>
+            <input name="club" class="form-control" required>
+        </div>
+
+        <button class="btn btn-primary mt-3">Add Player</button>
+
+    </form>
+
+{% endblock %}

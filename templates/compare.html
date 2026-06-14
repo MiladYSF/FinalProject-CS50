@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="mb-4">Compare Players</h2>
+
+{# --- CASE 1: No player selected yet --- #}
+{% if not player1 %}
+    <p class="text-muted">Select a player to compare from the Players page.</p>
+{% else %}
+
+    {# Step 2: Select second player #}
+    <h4>Select a player to compare with {{ player1['full_name'] }}</h4>
+
+    <form method="get">
+        <input type="hidden" name="player_id" value="{{ player1['id'] }}">
+
+        <select name="second" class="form-control">
+            {% for p in players %}
+                {% if p['id'] != player1['id'] %}
+                    <option value="{{ p['id'] }}">{{ p['full_name'] }}</option>
+                {% endif %}
+            {% endfor %}
+        </select>
+
+        <button class="btn btn-primary mt-2">Compare</button>
+    </form>
+
+    {# --- CASE 2: Both players selected --- #}
+    {% if player2 %}
+        <hr>
+
+        <h3 class="mb-4">
+            {{ player1['full_name'] }}
+            <span class="text-muted">vs</span>
+            {{ player2['full_name'] }}
+        </h3>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Attribute</th>
+                    <th>{{ player1['full_name'] }}</th>
+                    <th>{{ player2['full_name'] }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Age</td><td>{{ player1['age'] }}</td><td>{{ player2['age'] }}</td></tr>
+                <tr><td>Height</td><td>{{ player1['height_cm'] }} cm</td><td>{{ player2['height_cm'] }} cm</td></tr>
+                <tr><td>Nationality</td><td>{{ player1['nationality'] }}</td><td>{{ player2['nationality'] }}</td></tr>
+                <tr><td>Positions</td><td>{{ player1['positions'] }}</td><td>{{ player2['positions'] }}</td></tr>
+                <tr><td>Club</td><td>{{ player1['club'] }}</td><td>{{ player2['club'] }}</td></tr>
+                <tr><td>DOB</td><td>{{ player1['birth_date'] }}</td><td>{{ player2['birth_date'] }}</td></tr>
+            </tbody>
+        </table>
+    {% endif %}
+
+{% endif %}
+
+{% endblock %}
